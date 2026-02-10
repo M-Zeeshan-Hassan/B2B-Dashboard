@@ -1,5 +1,6 @@
 import {Router} from 'express';
-import { SalesPerson, Client, ClientList, detailView,editView } from '../Controller/Client.controller.js';
+import { SalesPerson, Client, ClientList, detailView,editView }
+ from '../Controller/Client.controller.js';
 
 
 

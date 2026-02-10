@@ -6,9 +6,9 @@ import { SaleEstimate } from "../Models/saleEstimate.model.js";
 import { PurchaseInvoice } from "../Models/purchaseInvoice.model.js"
 import { NewClient } from "../Models/Client.model.js";
 import { TeamMember } from "../Models/TeamMember.model.js";
-import {NewSupplier} from "../Models/Supplier.model.js";
+import { NewSupplier } from "../Models/Supplier.model.js";
 import { PurchaseEstimate } from "../Models/purchaseEstimate.model.js";
-
+import {Product} from "../Models/product.model.js";
 export const GetAllSaleInvoice = asyncHandler(async (req, res) => {
 
     try {
@@ -23,7 +23,7 @@ export const GetAllSaleInvoice = asyncHandler(async (req, res) => {
                 $project: {
                     SINumber: 1,
                     "clientDetails.clientName": 1,
-                    "clientDetails.clientId" : 1,
+                    "clientDetails.clientId": 1,
                     "invoiceDetails.date": 1,
                     totalAmount: {
                         $sum: {
@@ -244,3 +244,66 @@ export const AllSupplier = asyncHandler(async (req, res) => {
 
 
 })
+
+export const GETRECORDCOUNT = asyncHandler(async (req, res) => {
+    try {
+        const sixMonthsAgo = new Date();
+        sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
+
+  
+        const clientLast6 = await NewClient.countDocuments({
+            createdAt: { $gte: sixMonthsAgo }
+        });
+
+        const supplierLast6 = await NewSupplier.countDocuments({
+            createdAt: { $gte: sixMonthsAgo }
+        });
+
+        const productLast6 = await Product.countDocuments({
+            createdAt: { $gte: sixMonthsAgo }
+        });
+
+        // Total counts (all time)
+        const totalClients = await NewClient.countDocuments();
+        const totalSuppliers = await NewSupplier.countDocuments();
+        const productMembers = await Product.countDocuments();
+
+        // Separate percentage calculation
+        const clientPercentage = totalClients > 0
+            ? ((clientLast6 / totalClients) * 100).toFixed(2)
+            : 0;
+
+        const supplierPercentage = totalSuppliers > 0
+            ? ((supplierLast6 / totalSuppliers) * 100).toFixed(2)
+            : 0;
+
+             const productPercentage = productMembers > 0
+            ? ((productLast6 / productMembers) * 100).toFixed(2)
+            : 0;
+
+
+        return res.status(200).json(
+            new ApiResponse(
+                200,
+                {
+                    lastSixMonths: {
+                        clientCount: clientLast6,
+                        supplierCount: supplierLast6,
+                        productCount: productMembers,
+                        percentages: {
+                            clientPercentage: `${clientPercentage}%`,
+                            supplierPercentage: `${supplierPercentage}%`,
+                            productPercentage: `${productPercentage}%`
+                        }
+                    }
+                },
+                "Last 6 months record counts with separate percentages"
+            )
+        );
+
+    } catch (error) {
+        res.status(500).json(
+            new ApiError(500, "Failed to fetch record counts", error.message)
+        );
+    }
+});

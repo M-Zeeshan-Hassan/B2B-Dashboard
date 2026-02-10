@@ -82,20 +82,23 @@ const Login = () => {
         }
     }, [token, reset]);
 
-    useEffect(() => {
-        if (error) {
-            alert(error.message);
-        }
 
-    }, [loading, error]);
 
 
 
     const onSubmit = (data) => {
         console.log(data);
 
+        try {
+
         dispatch(loginUser(data));
         NProgress.start();
+        }
+        catch (error) {
+            console.error("Login Error:", error);
+             NProgress.done();
+
+        }
 
     }
 
@@ -145,18 +148,19 @@ const Login = () => {
                                             <InputField key={index} fields={fields}
                                                 register={register} errors={errors} />
 
+
+
                                         </div>)
 
 
                                 })}
 
-                                <div className='flex  items-center gap-2.5'>
-                                    <input {...register("rememberMe")}
+                                {error && (
+                                    <p className="text-red-500 text-sm mt-2 font-medium">
+                                        {error}
+                                    </p>
+                                )}
 
-                                        className="form-checkbox h-5 w-5 text-textColor border border-gray-300 rounded focus:ring-textColor"
-                                        defaultChecked type="checkbox" />
-                                    <span className='text-xs text-sectionColor' > Remember me </span>
-                                </div>
 
                                 <div className='flex items-center gap-5 my-2.5 xsm:flex-col '>
                                     <Button
@@ -169,7 +173,7 @@ const Login = () => {
                                     />
                                     <Button
                                         label={"Reset Password"}
-                                        onClick={() => {navigate("/reset-password")}}
+                                        onClick={() => { navigate("/reset-password") }}
                                         icon={arrowClockwise}
                                         className={`xsm:w-full  tracking-wide border border-searchIcon  flex font-semibold   bg-white text-textColor2`}
                                     />

@@ -29,7 +29,8 @@ module.exports = {
         darkBlue: '#172b4d',
         black2: '#000000de',
         blanche: '#a5adba',
-        disbaled: '#f2f3f4'
+        disbaled: '#f2f3f4',
+        concreate : '#0f172a',
 
       },
         screens: {

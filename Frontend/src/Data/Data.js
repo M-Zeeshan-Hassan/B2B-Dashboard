@@ -173,7 +173,7 @@ export const navItems = [
     ]
   },
 
-  {
+ /* {
     icon: <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
       className="bi bi-houses" viewBox="0 0 16 16">
       <path
@@ -198,7 +198,7 @@ export const navItems = [
         value: "ALL Acquires/GRN",
       }
     ]
-  },
+  }, */
   {
     icon: <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
       className="bi bi-people " viewBox="0 0 16 16">
@@ -243,7 +243,7 @@ export const navItems = [
         d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" />
     </svg>,
     dropdown: [
-      {
+    /*  {
         icon: <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" className="bi bi-circle" viewBox="0 0 16 16">
           <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
         </svg>,
@@ -253,7 +253,7 @@ export const navItems = [
           <path d="M4 11H2v3h2zm5-4H7v7h2zm5-5v12h-2V2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z" />
         </svg>,
         value: "Sale Profit Report",
-      }, {
+      }, */ {
         icon: <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" className="bi bi-receipt" viewBox="0 0 16 16">
           <path d="M1.92.506a.5.5 0 0 1 .434.14L3 1.293l.646-.647a.5.5 0 0 1 .708 0L5 1.293l.646-.647a.5.5 0 0 1 .708 0L7 1.293l.646-.647a.5.5 0 0 1 .708 0L9 1.293l.646-.647a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .801.13l.5 1A.5.5 0 0 1 15 2v12a.5.5 0 0 1-.053.224l-.5 1a.5.5 0 0 1-.8.13L13 14.707l-.646.647a.5.5 0 0 1-.708 0L11 14.707l-.646.647a.5.5 0 0 1-.708 0L9 14.707l-.646.647a.5.5 0 0 1-.708 0L7 14.707l-.646.647a.5.5 0 0 1-.708 0L5 14.707l-.646.647a.5.5 0 0 1-.708 0L3 14.707l-.646.647a.5.5 0 0 1-.801-.13l-.5-1A.5.5 0 0 1 1 14V2a.5.5 0 0 1 .053-.224l.5-1a.5.5 0 0 1 .367-.27m.217 1.338L2 2.118v11.764l.137.274.51-.51a.5.5 0 0 1 .707 0l.646.647.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.509.509.137-.274V2.118l-.137-.274-.51.51a.5.5 0 0 1-.707 0L12 1.707l-.646.647a.5.5 0 0 1-.708 0L10 1.707l-.646.647a.5.5 0 0 1-.708 0L8 1.707l-.646.647a.5.5 0 0 1-.708 0L6 1.707l-.646.647a.5.5 0 0 1-.708 0L4 1.707l-.646.647a.5.5 0 0 1-.708 0z" />
           <path d="M3 4.5a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5m8-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5" />
@@ -277,7 +277,7 @@ export const dropdownMenu = [
     value: 'My Company',
     path : "company"
 
-  }, {
+  },/* {
     icon: <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" className="bi bi-gear" viewBox="0 0 16 16">
       <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
       <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
@@ -296,13 +296,14 @@ export const dropdownMenu = [
     </svg>,
     value: 'About',
 
-  },
+  }, */
   {
     icon: <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" className="bi bi-power" viewBox="0 0 16 16">
       <path d="M7.5 1v7h1V1h-1z" />
       <path d="M3 8.812a4.999 4.999 0 0 1 2.578-4.375l-.485-.874A6 6 0 1 0 11 3.616l-.501.865A5 5 0 1 1 3 8.812z" />
     </svg>,
     value: 'Logout',
+    isLogout: true
   }
 ]
 
@@ -317,7 +318,7 @@ export const section = [
         d="M1 11a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-3zm5-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7zm5-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V2z" />
     </svg>,
     value: 'For Past 6 Months',
-    header: "£297.11K",
+    header: "PKR 297.11K",
     value2: "Sales",
     icon2: <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
       fill="currentColor" className=" hidden bi bi-box-arrow-up-right"
@@ -359,7 +360,7 @@ export const section = [
     </svg>,
     value3: '-11.60%',
     minus: 'text-textColor6',
-    path: "/purchase/pi/list"
+    path: "/purchases/pi/list"
 
 
   },
@@ -370,8 +371,9 @@ export const section = [
         d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1h8Zm-7.978-1A.261.261 0 0 1 7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002a.274.274 0 0 1-.014.002H7.022ZM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM6.936 9.28a5.88 5.88 0 0 0-1.23-.247A7.35 7.35 0 0 0 5 9c-4 0-5 3-5 4 0 .667.333 1 1 1h4.216A2.238 2.238 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816ZM4.92 10A5.493 5.493 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0Zm3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" />
     </svg>,
     value: 'For Past 6 Months',
-    header: '3',
+    header: '',
     value2: 'Suppliers',
+     value3: '',
     icon2: <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
       fill="currentColor" className=" hidden bi bi-box-arrow-up-right"
       viewBox="0 0 16 16">
@@ -380,7 +382,12 @@ export const section = [
       <path fillRule="evenodd"
         d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z" />
     </svg>,
-    path: "supplier/list"
+    path: "supplier/list",
+      icon3: <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+      fill="currentColor" className="bi bi-chevron-up" viewBox="0 0 16 16">
+      <path fillRule="evenodd"
+        d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708l6-6z" />
+    </svg>
 
   },
   {
@@ -390,7 +397,7 @@ export const section = [
         d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4Zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10Z" />
     </svg>,
     value: 'For Past 6 Months',
-    header: '4',
+    header: '',
     value2: 'Clients',
     icon2: <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
       fill="currentColor" className=" hidden bi bi-box-arrow-up-right"
@@ -405,7 +412,7 @@ export const section = [
       <path fillRule="evenodd"
         d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708l6-6z" />
     </svg>,
-    value3: '33.33%',
+    value3: '',
     path: "client/list"
 
 
@@ -417,7 +424,7 @@ export const section = [
         d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5 8 5.961 14.154 3.5 8.186 1.113zM15 4.239l-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923l6.5 2.6zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464L7.443.184z" />
     </svg>,
     value: 'For Past 6 Months',
-    header: '5',
+    header: '',
     value2: 'Products',
     icon2: <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
       fill="currentColor" className=" hidden bi bi-box-arrow-up-right"
@@ -432,7 +439,7 @@ export const section = [
       <path fillRule="evenodd"
         d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708l6-6z" />
     </svg>,
-    value3: '66.67% ',
+    value3: '',
     path: "product/list"
 
   }
@@ -642,6 +649,8 @@ export const sectionProduct = [
     item: [
 
     ],
+    path: '/client/new',
+    path2 : '/client/list'
 
   },
   {
@@ -661,6 +670,9 @@ export const sectionProduct = [
     item: [
 
     ],
+     path: '/team/new',
+    path2 : '/team/list'
+
 
   }
 ];
@@ -1172,6 +1184,7 @@ export const companyProfile = [
     inputName: "companyName",
     require: true,
     required: true,
+    placeholder: "Company Name",
 
 
   },
@@ -1189,6 +1202,11 @@ export const companyProfile = [
     </svg>,
     require: true,
     required: true,
+    selectOption: [
+      "Pakistani Rupee | PKRs",
+    ],
+    isSelect: true,
+    placeholder: "Currency",
 
 
 
@@ -1205,6 +1223,7 @@ export const companyProfile = [
     </svg>,
     require: true,
     required: true,
+    placeholder: "Establishment Date",
 
 
   },
@@ -1226,6 +1245,7 @@ export const companyProfile = [
     message: "Email is required to be at least 4 character.",
     require: true,
     required: true,
+
 
 
   }, {
@@ -1254,6 +1274,7 @@ export const companyProfile = [
       
     ],
     styles : "h-40",
+    placeholder: "Select Industry",
 
   }, {
 
@@ -1261,6 +1282,7 @@ export const companyProfile = [
     span: "Reg No#.",
     placeholder: "",
     types: "text",
+    placeholder: "Registration No",
 
   },
     {
@@ -1270,6 +1292,7 @@ export const companyProfile = [
     types: "tel",
     pattren: /^\+?[1-9]\d{1,14}$/,
     message: "Please enter a valid phone number.",
+    placeholder: "Mobile No",
   
   },
   {
@@ -1279,6 +1302,7 @@ export const companyProfile = [
     types: "tel",
     pattren: /^\+?[1-9]\d{1,14}$/,
     message: "Please enter a valid phone number.",
+    placeholder: "Phone No",
   
   },
   {
@@ -1287,6 +1311,7 @@ export const companyProfile = [
     span: "EORI No#.",
     placeholder: "GB 123 123 123 12345",
     types: "text",
+    placeholder: "EORI No#.",
 
   },{
     inputName: "website",

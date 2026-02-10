@@ -10,7 +10,7 @@ import { roleMiddleware } from '../Middlewares/role.middleware.js';
 const router = Router();
  
 // Allowed roles for sales routes
-const salesRoles = ['Admin', 'Sales Manager', 'Sales Person'];
+const salesRoles = ['Super Admin','Admin', 'Sales Manager', 'Sales Person'];
 
 // Estimates...
 router.route('/se/new')

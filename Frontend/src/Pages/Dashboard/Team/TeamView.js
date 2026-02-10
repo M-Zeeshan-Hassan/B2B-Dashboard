@@ -22,7 +22,8 @@ const TeamView = () => {
 
     const navigate = useNavigate();
     const user = useSelector((state) => state.auth.user);
-    const isAdmin = user?.userType === "Admin";
+    const isAdmin = user?.userType === "Admin"||
+          user?.userType === "Super Admin";
       NProgress.configure({ showSpinner: false });
 
     const {
@@ -139,7 +140,7 @@ const TeamView = () => {
             <div style={{ height: "calc(100% - 60px)" }}>
                 <div className="heading mb-5 gap-2.5 sm:mb-8 xsm:mb-8  
                 items-center flex sm:justify-center     xsm:justify-center">
-                    <span onClick={() => { navigate('/Team/AllMember') }}
+                    <span onClick={() => { navigate('/Team/list') }}
                         className='border border-textColor2 rounded p-2 shadow-sideShadow'>
                         {back}
                     </span>

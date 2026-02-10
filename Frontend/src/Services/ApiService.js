@@ -53,6 +53,7 @@ export const useFetch = (url) => {
                 withCredentials: true,
             });
             console.log("Success : ", response);
+            return response.data;
 
         } catch (error) {
             console.error('Error:', error.message);

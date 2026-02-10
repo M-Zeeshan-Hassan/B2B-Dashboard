@@ -7,21 +7,26 @@ export const loginUser = createAsyncThunk(
     async (userData, { rejectWithValue }) => {
         try {
             const response = await api.post("/login", userData);
-            const data = response.data;
-
-            if (!data.success) {
-                throw new Error(data.message || "Login failed");
-            }
 
             return {
-                token: data.data.accessToken,
-                user: data.data.loginUserData,
+                token: response.data.data.accessToken,
+                user: response.data.data.loginUserData,
             };
         } catch (error) {
-            return rejectWithValue(error.response || error.message);
-        }
+            console.error("Login error response:", error.response?.data);
+
+            const backendError =
+                error.response?.data?.data ||      // 👈 your real error
+                error.response?.data?.message ||   // fallback
+                "Login failed";
+
+            return rejectWithValue(backendError);
+        
+    }
     }
 );
+
+
 
 // Get initial state from localStorage
 const initialState = {

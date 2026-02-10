@@ -10,7 +10,7 @@ import { roleMiddleware } from '../Middlewares/role.middleware.js';
 
 
 const router = Router();
-const salesRoles = ['Admin', 'Sales Manager', 'Sales Person'];
+const salesRoles = ['Super Admin','Admin', 'Sales Manager', 'Sales Person'];
 
 router.route('/pi/new').get(verifyToken,roleMiddleware(salesRoles),getSupplier);
 router.route('/pi/new/salesPerson').get(verifyToken, roleMiddleware(salesRoles), SalesPerson);

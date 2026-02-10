@@ -1,5 +1,6 @@
 import React from 'react'
-import { useForm } from 'react-hook-form';
+import { useFetch } from '../Services/ApiService'
+import { get, useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router';
 import { companyProfile } from '../Data/Data';
 import SelectOptions from './SelectOptions';
@@ -9,6 +10,8 @@ import { uploadIcon, editIcon } from './Icons'
 import TextArea from './TextArea';
 import FormInput from './FormInput';
 import { location1, location2 } from '../Pages/Dashboard/Sale/Data';
+import { useQuery } from 'react-query';
+import { set } from 'nprogress';
 
 
 
@@ -17,7 +20,57 @@ const CompanyProfile = () => {
 
     const navigate = useNavigate();
 
+    const { getFetch: getProfile } = useFetch(`http://localhost:8000/company/getProfile`);
 
+
+    const formatForDateInput = (dateString) => {
+        const date = new Date(dateString);
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const year = date.getFullYear();
+
+        return `${year}-${month}-${day}`; // yyyy-MM-dd
+    };
+
+    const { data: profile, isLoading, error } = useQuery(
+        ['getProfile'],
+        async () => {
+            const response = await getProfile();
+            const responseData = response?.data?.[0]; 
+
+            console.log("profile", responseData);
+
+            if (responseData) {
+                setValue("shipCity", responseData.shipCity || '');
+                setValue("shipState", responseData.shipState || '');
+                setValue("shipCountry", responseData.shipCountry || '');
+                setValue("shipZipCode", responseData.shipZipCode || '');
+                setValue("shipAddress1", responseData.shipAddress1 || '');
+                setValue("shipAddress2", responseData.shipAddress2 || '');
+                setValue("billCity", responseData.billCity || '');
+
+                setValue("billState", responseData.billState || '');
+                setValue("billCountry", responseData.billCountry || '');
+                setValue("billZipCode", responseData.billZipCode || '');
+                setValue("billAddress1", responseData.billAddress1 || '');
+                setValue("billAddress2", responseData.billAddress2 || '');
+                setValue("about", responseData.about || '');
+
+                setValue("companyName", responseData.companyName || '');
+                setValue("primaryEmail", responseData.primaryEmail || '');
+                setValue("companyPhone", responseData.companyPhone || '');
+                setValue("companyWebsite", responseData.companyWebsite || '');
+                setValue("establishmentDate", formatForDateInput(responseData.establishmentDate) || '');
+                setValue("registrationNumber", responseData.regNo || '');
+                setValue("currency", responseData.currency || '');
+                setValue("industry", responseData.industry || '');
+            }
+        },
+        {
+            refetchOnWindowFocus: false,
+            keepPreviousData: true,
+        }
+    );
 
     const {
         register,
@@ -32,19 +85,19 @@ const CompanyProfile = () => {
     const [onFileChange, fileInputRef, resetFileInput, triggerFileInput, imagePreview]
         = useFile(setValue);
 
-     const setAddress = (event) => {
+    const setAddress = (event) => {
 
-    const value = event.target.checked;
+        const value = event.target.checked;
 
-    if (value) {
-      setValue("shipCity", watch("billCity"));
-      setValue("shipState", watch("billState"));
-      setValue("shipCountry", watch("billCountry"));
-      setValue("shipZipCode", watch("billZipCode"));
-      setValue("shipAddress1", watch("billAddress1"));
-      setValue("shipAddress2", watch("billAddress2"));
+        if (value) {
+            setValue("shipCity", watch("billCity"));
+            setValue("shipState", watch("billState"));
+            setValue("shipCountry", watch("billCountry"));
+            setValue("shipZipCode", watch("billZipCode"));
+            setValue("shipAddress1", watch("billAddress1"));
+            setValue("shipAddress2", watch("billAddress2"));
+        }
     }
-  }
 
     async function onSubmit(data) {
         console.log(data);

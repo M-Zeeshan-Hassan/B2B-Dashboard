@@ -25,6 +25,7 @@ import PurchaseRouter from "./Routes/Purchase.route.js";
 import MainRouter from "./Routes/Main.route.js";
 import saleInvoiceViewRoute from "./Routes/ReportsView.route.js";
 import purchaseInvoiceViewRoute from "./Routes/ReportsView.route.js";
+import CompanyProfile from "./Routes/CompanyProfile.route.js";
 
 
 
@@ -38,6 +39,7 @@ app.use("/supplier", SupplierRouter);
 app.use("/main", MainRouter);
 app.use("/reports", saleInvoiceViewRoute);
 app.use("/reports", purchaseInvoiceViewRoute);
+app.use("/company", CompanyProfile);
 
 
 

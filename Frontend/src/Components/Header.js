@@ -5,10 +5,35 @@ import '../Css/Header.css'
 import { dropdownMenu, useDropdown } from '../Data/Data'
 import { settingIcon } from './Icons'
 import simplifyLogo from "../Assets/simplify-title-logo.png"
+import { useSelector } from 'react-redux';
+import { useDispatch } from "react-redux";
+import { logout } from "../Features/AuthSlice";
+import { useNavigate } from "react-router-dom";
+import { useFetch } from "../Services/ApiService.js"
 
 const Header = ({ toggleSidebar, menuClose, menuOpen }) => {
 
     const [dropdown, toggleSetting] = useDropdown();
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+    const { postFetch } = useFetch("http://localhost:8000/api/logout");
+
+    const handleLogout = async () => {
+        try {
+            const response = await postFetch();
+            console.log(response,"azaan");
+            if (response?.success) {
+                dispatch(logout());
+                navigate("/login");
+            } else {
+                console.log("Logout failed:", response?.message);
+            }
+
+        }
+        catch (error) {
+            console.log(error.message);
+        }
+    };
 
 
     return (
@@ -60,15 +85,33 @@ const Header = ({ toggleSidebar, menuClose, menuOpen }) => {
                     {dropdown.setting && <div className="dropdown-menu-2 flex flex-col absolute bg-dashboard border border-searchIcon rounded" id="dropdown-menu-2">
                         <ul className="setting-menu flex items-center flex-col" >
                             {dropdownMenu.map((menu, index) => {
+                                const isLogout = menu.isLogout || index === 4;
+
                                 return (
-                                    <li className='list-none w-full' key={index}>
-                                        <Link to={`${menu.path}`} className="setting-link flex gap-2.5 items-center p-2.5 text-xs border-b border-dashbaord  decoration-0 text-black ">
-                                            {menu.icon}
-                                            <span> {menu.value} </span>
-                                        </Link>
+                                    <li className="list-none w-full" key={index}>
+                                        {isLogout ? (
+                                            <button
+                                                type="button"
+                                                onClick={handleLogout}
+                                                className="setting-link flex gap-2.5 items-center p-2.5 text-xs border-b border-dashboard text-black w-full text-left"
+                                            >
+                                                {menu.icon}
+                                                <span>{menu.value}</span>
+                                            </button>
+                                        ) : (
+                                            <Link
+                                                to={menu.path}
+                                                className="setting-link flex gap-2.5 items-center p-2.5 text-xs border-b border-dashboard decoration-0 text-black"
+                                            >
+                                                {menu.icon}
+                                                <span>{menu.value}</span>
+                                            </Link>
+                                        )}
                                     </li>
-                                )
+                                );
                             })}
+
+
                         </ul>
                     </div>}
                 </div>

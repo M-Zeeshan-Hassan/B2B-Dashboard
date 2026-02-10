@@ -13,6 +13,7 @@ import EditSaleInvoice from '../Pages/Dashboard/Sale/SaleInvoiceEdit';
 import CompanyProfile from '../Components/CompanyProfile';
 import EditPurchaseOrder from '../Pages/Dashboard/Purchase/PurchaseOrderEdit';
 import EditPurchaseInvoice from '../Pages/Dashboard/Purchase/PurchaseInvoiceEdit';
+import RegistrationWrapper from '../Components/RegistrationWrapper';
 
 const NewPassword = lazy(() => import("../Pages/Auth/NewPassword"));
 const Signup = lazy(() => import("../Pages/Auth/Signup"));
@@ -64,14 +65,15 @@ const AppRoutes = () => {
             <QueryClientProvider client={queryClient}>
                 <Suspense >
                     <Routes>
-                        <Route path="/" element={<Navigate to={localStorage.getItem("userToken") ? "/" : "/login"} replace />} />
+                         <Route path="/" element={<Navigate to={localStorage.getItem("userToken") ? "/" : "/login"} replace />} />
 
                         <Route path='/signup' element={<Signup />} />
                         <Route path='/login' element={<Login />} />
                         <Route path='new-password/:id' element={<NewPassword />} />
                         <Route path='/reset-password' element={<ResetPassword />} />
+                        <Route path="/register/:token" element={<RegistrationWrapper />} /> 
 
-                        <Route path="/" element={<ProtectedRoute />}>
+                         <Route path="/" element={<ProtectedRoute />}> 
                             <Route element={<DashboardLayout />}>
                                 <Route index element={<Section />} />
                                 <Route path="company" element={<CompanyProfile />} />
@@ -99,7 +101,7 @@ const AppRoutes = () => {
                                 <Route path="team/view/:id" element={<TeamView />} />
                                 <Route path="team/new" element={<NewMember />} />
                                  <Route path="reports/invoice" element={<InvoiceReport />} />
-                            </Route>
+                         </Route> 
                         </Route>
                     </Routes>
                 </Suspense>

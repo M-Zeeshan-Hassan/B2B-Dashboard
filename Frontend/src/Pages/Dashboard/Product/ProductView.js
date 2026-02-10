@@ -33,7 +33,8 @@ const ProductView = () => {
     const isAdmin =
         user?.userType === "Admin" ||
         user?.userType === "SalesManager" ||
-        user?.userType === "InventoryManager";
+        user?.userType === "InventoryManager" ||
+          user?.userType === "Super Admin";
 
 
     const {

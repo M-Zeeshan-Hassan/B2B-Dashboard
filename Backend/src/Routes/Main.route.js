@@ -1,11 +1,12 @@
 import {Router} from 'express';
-import {AllClients, GetAllSaleInvoice,GetAllSaleEstimates,GetAllPurchaseInvoice, AllTeams, AllSupplier,GetAllPurchaseEstimate}
+import {AllClients, GetAllSaleInvoice,GetAllSaleEstimates,GetAllPurchaseInvoice,GETRECORDCOUNT, AllTeams, AllSupplier,GetAllPurchaseEstimate}
  from "../Controller/Main.controller.js";
  import { verifyToken } from '../Middlewares/auth.middlewares.js';
  import { roleMiddleware } from '../Middlewares/role.middleware.js';
 
 
- const salesRoles = ['Admin','Inventory Clerk'];
+
+ const salesRoles = ['Super Admin','Admin','Inventory Clerk'];
 
 
 const router = Router();
@@ -16,6 +17,7 @@ router.route('/pe/list').get(verifyToken,roleMiddleware(salesRoles),GetAllPurcha
 router.route('/client/list').get(verifyToken,roleMiddleware(salesRoles),AllClients);
 router.route('/team/list/').get(verifyToken,roleMiddleware(salesRoles),AllTeams);
 router.route('/supplier/list').get(verifyToken,roleMiddleware(salesRoles),AllSupplier);
+router.route('/getCounts').get(verifyToken,roleMiddleware(salesRoles),GETRECORDCOUNT);
 
 
 

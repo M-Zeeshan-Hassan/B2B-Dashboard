@@ -22,15 +22,24 @@ const Section = () => {
   const { register, handleSubmit, reset, setValue, watch } = useForm();
 
   let salePath = "si/list";
-  
+
   let purchasePath = "pi/list";
   let path2 = "client/list"
   let createPath = "";
+
   let listPath = "";
-    let viewInvoicePath = ""
-    let createPurchasePath = "";
+  let viewInvoicePath = ""
+  let createPurchasePath = "";
   let purchaselistPath = "";
-    let purchaseviewInvoicePath = ""
+  let purchaseviewInvoicePath = "";
+
+
+
+
+  let searchUser = watch("searchUsers");
+
+
+
 
 
   const recentSales = watch("searchBar");
@@ -38,55 +47,67 @@ const Section = () => {
 
 
   if (recentSales === "Sale Estimate") {
+    console.log("estimate");
     salePath = "se/list";
     createPath = "sales/se/new";
-     listPath = "sales/se/list";
-     viewInvoicePath = "sales/se/edit"
+    listPath = "sales/se/list";
+    viewInvoicePath = "sales/se/edit"
 
-       saleTableData.forEach(item => {
-    item.title = "Recent Sale Estimates";
-  });
+    saleTableData.forEach(item => {
+      item.title = "Recent Sale Estimates";
+    });
   } else {
     salePath = "si/list";
-     createPath = "sales/si/new";
-     listPath = "sales/si/list";
-      viewInvoicePath = "sales/si/edit"
+    createPath = "sales/si/new";
+    listPath = "sales/si/list";
+    viewInvoicePath = "sales/si/edit"
 
-         saleTableData.forEach(item => {
-    item.title = "Recent Sale Invoices";
-  });
-      
+    saleTableData.forEach(item => {
+      item.title = "Recent Sale Invoices";
+    });
+
   }
 
-   if (recentPurchase === "Purchase Order") {
-    purchasePath = "pe/list";
-    createPath = "purchases/pe/new";
-     listPath = "purchases/pe/list";
-     viewInvoicePath = "purchases/pe/edit"
+  if (recentPurchase === "Purchase Order") {
+    console.log("purchase order");
+    purchasePath = "po/list";
+    createPurchasePath = "purchases/po/new";
+    purchaselistPath = "purchases/po/list";
+    purchaseviewInvoicePath = "purchases/po/edit"
 
-       purchaseTableData.forEach(item => {
-    item.title = "Recent Purchase Orders";
-  });
+    purchaseTableData.forEach(item => {
+      item.title = "Recent Purchase Orders";
+    });
   } else {
-     purchasePath = "pi/list";
-    createPath = "purchases/pi/new";
-     listPath = "purchases/pi/list";
-     viewInvoicePath = "purchases/pi/edit"
+    purchasePath = "pi/list";
+    createPurchasePath = "purchases/pi/new";
+    purchaselistPath = "purchases/pi/list";
+    purchaseviewInvoicePath = "purchases/pi/edit"
 
 
-         purchaseTableData.forEach(item => {
-    item.title = "Recent Purchase Invoices";
-  });
-      
+    purchaseTableData.forEach(item => {
+      item.title = "Recent Purchase Invoices";
+    });
+
   }
 
   const clientsSuppler = watch("searchUsers");
   console.log(clientsSuppler);
 
   if (clientsSuppler === "Supplier") {
+
     path2 = "supplier/list";
+    sectionProduct[0].title = "Suppliers";
+    sectionProduct[0].path = "/supplier/new";
+    sectionProduct[0].path2 = "/supplier/list";
+   
+
   } else {
     path2 = "client/list";
+       sectionProduct[0].title = "Client";
+          sectionProduct[0].path = "/client/new";
+    sectionProduct[0].path2 = "/client/list";
+      
   }
 
 
@@ -97,6 +118,7 @@ const Section = () => {
   const { getFetch: purchaseFetch } = useFetch(`http://localhost:8000/main/${purchasePath}`);
   const { getFetch: allClients } = useFetch(`http://localhost:8000/main/${path2}`);
   const { getFetch: TeamFetch } = useFetch("http://localhost:8000/main/team/list");
+  const { getFetch: getCOUNT } = useFetch("http://localhost:8000/main/getCounts");
 
 
   const { data: salesInvoice, isLoading, error } = useQuery(
@@ -104,7 +126,7 @@ const Section = () => {
     async () => {
 
       const response = await saleFetch();
-      console.log("saleInvoice",response);
+      console.log("saleInvoice", response);
       return response.data;
     },
     {
@@ -115,7 +137,7 @@ const Section = () => {
 
 
   const { data: purchaseInvoice } = useQuery(
-    ['purchaseInvoice', purchasePath ],
+    ['purchaseInvoice', purchasePath],
     async () => {
       const response = await purchaseFetch();
       console.log(response);
@@ -144,7 +166,7 @@ const Section = () => {
     ['AllTeams'],
     async () => {
       const response = await TeamFetch();
-     
+
       return response.data;
     },
     {
@@ -153,7 +175,33 @@ const Section = () => {
     }
   );
 
-  
+  const { data: getCOUNTs } = useQuery(
+    ['getCOUNTs'],
+    async () => {
+      const response = await getCOUNT();
+
+         const data = response.data.lastSixMonths;
+
+         section[2].header = data?.supplierCount || 0;
+         section[2].value3 = data?.percentages?.supplierPercentage || '0%';
+
+         
+         section[3].header = data?.clientCount || 0;
+         section[3].value3 = data?.percentages?.clientPercentage || '0%';
+
+                  section[4].header = data?.productCount || 0;
+         section[4].value3 = data?.percentages?.productPercentage || '0%';
+
+    },
+    {
+      refetchOnWindowFocus: false,
+      keepPreviousData: true,
+    }
+  );
+
+
+
+
 
   //Role-based dashboard view - moved after all hooks
   if (user && (user.userType === 'Sales Person' || user.userType === 'Sales Manager')) {
@@ -227,11 +275,11 @@ const Section = () => {
 
                       </p>
                     </div>
-                    {index != 2 &&
+                  
                       <div className="record-content-2 flex items-center gap-1 ">
                         {menu.icon3}
                         <span style={{ fontSize: '18px' }} className={` ${menu.minus} text-bgColor font-semibold`}> {menu.value3}  </span>
-                      </div>}
+                      </div>
                   </div>
                 </div>
               </div>)
@@ -258,7 +306,7 @@ const Section = () => {
               register={register} setValue={setValue}
               tableData={purchaseInvoice}
               tables={purchaseTableData}
-               createPath={createPurchasePath}
+              createPath={createPurchasePath}
               listPath={purchaselistPath}
               viewInvoicePath={purchaseviewInvoicePath}
             />
@@ -293,10 +341,10 @@ const Section = () => {
                         </div>
 
                       </div>
-                      <span className="add-new border border-searchIcon rounded px-2.5 py-2">
+                      <span onClick={() => navigate(`${createTcleamPath}`)} className="add-new border border-searchIcon rounded px-2.5 py-2">
                         {value.icon2}
                       </span>
-                      <span className="view-all border border-searchIcon rounded px-2.5 py-2">
+                      <span onClick={() => navigate(`${listTcleamPath}`)} className="view-all border border-searchIcon rounded px-2.5 py-2">
                         {value.icon3}
                       </span>
                     </div>
@@ -333,16 +381,17 @@ const Section = () => {
                                   placeholder: row.placeholder,
                                   inputName: row.inputName,
                                   selectOption: row.selectOption
+
                                 }}
                                 icon={caretDown}
                                 index={index}
                               />
                             </div>}
                         </div>
-                        <span className="add-new border border-searchIcon rounded px-2.5 py-2">
+                        <span onClick={() => navigate(`${row.path}`)} className="add-new border border-searchIcon rounded px-2.5 py-2">
                           {row.icon2}
                         </span>
-                        <span className="view-all border border-searchIcon rounded px-2.5 py-2">
+                        <span onClick={() => navigate(`${row.path2}`)} className="view-all border border-searchIcon rounded px-2.5 py-2">
                           {row.icon3}
                         </span>
                       </div>

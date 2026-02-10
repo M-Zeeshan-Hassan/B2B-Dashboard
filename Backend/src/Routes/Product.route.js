@@ -15,10 +15,10 @@ const router = Router();
 
 
 
-const createRoles = ['Admin', 'Sales Manager', 'Inventory Clerk', 'Inventory Manager'];
-const viewAllRoles = ['Admin', 'Sales Manager', 'Inventory Manager', 'Inventory Clerk', 'Sales Person', 'Accountant'];
-const editRoles = ['Admin', 'Sales Manager', 'Inventory Manager'];
-const deleteRoles = ['Admin', 'Inventory Manager'];
+const createRoles = ['Super Admin','Admin', 'Sales Manager', 'Inventory Clerk', 'Inventory Manager'];
+const viewAllRoles = ['Super Admin','Admin', 'Sales Manager', 'Inventory Manager', 'Inventory Clerk', 'Sales Person', 'Accountant'];
+const editRoles = ['Super Admin','Admin', 'Sales Manager', 'Inventory Manager'];
+const deleteRoles = ['Super Admin','Admin', 'Inventory Manager'];
 
 
 router.post(
@@ -32,7 +32,7 @@ router.post(
 router.get(
     '/new',
     verifyToken,
-    roleMiddleware(['Admin', 'Sales Manager', 'Inventory Clerk', 'Inventory Manager']),
+    roleMiddleware(['Super Admin','Admin', 'Sales Manager', 'Inventory Clerk', 'Inventory Manager']),
     SalesPerson
 );
 
